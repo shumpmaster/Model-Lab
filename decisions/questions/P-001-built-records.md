@@ -1,4 +1,4 @@
-Ruling: option 1 — the Service Desk's Chief of Staff records each built piece's brief, start commit and model at hand-out, in a form the work session reads
+Ruling: option 1 — the Service Desk's Chief of Staff records each built piece's brief, start commit and model at hand-out, in a form the work session reads (the session that hands the work out writes it in the Orchestrator's role, which owns docs/** there)
 Question: none filed (put to the owner in conversation, 2026-11-23, at the third weekly landing; recorded here as an owner's ruling given in session)
 Milestone: M4
 
