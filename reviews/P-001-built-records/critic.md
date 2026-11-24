@@ -1,6 +1,6 @@
-Verdict: FAIL
+Verdict: PASS
 
-*The Critic on docs/briefs/357-work-session-scan.md and decisions/questions/P-001-built-records.md, brief 358 (docs/briefs/358-critic.md, on branch claude/p-001-model-lab-continue-ohykg9) for round 1 and brief 359 for round 2; a session on a different model from the writer, resumed for round 2. Recorded verbatim by the Orchestrator, 2026-11-24. The first line is the latest round's verdict, and each round's verdict line is given here rather than in its section (LL-68).*
+*The Critic on docs/briefs/357-work-session-scan.md and decisions/questions/P-001-built-records.md, brief 358 (docs/briefs/358-critic.md, on branch claude/p-001-model-lab-continue-ohykg9) for round 1, brief 359 for round 2 and brief 360 for round 3; a session on a different model from the writer, resumed for rounds 2 and 3. Recorded verbatim by the Orchestrator, 2026-11-24. The first line is the latest round's verdict; rounds 1 and 2 were FAIL, and each round's verdict line is given here rather than in its section (LL-68).*
 
 ## Round 1 (commit 91241a2)
 
@@ -108,3 +108,32 @@ Contract (six parts):
 4. Evidence: pair.py lines 180 to 187; the carry-on file line 11; SURFACES.md lines 34 to 49 and 78 to 90; the README text as you gave it; reviews/128 finding 1.
 5. Risks: two records for one hand-out and a scan that misses the README's files (finding 1). The two session files are unchecked.
 6. Result: FAIL on finding 1; findings 2 and 3 do not block.
+
+## Round 3 (commit d209fcb)
+
+Round 3 comparison of fix-357c against fix-357b. I read both copies of brief 357 and the ruling and compared them. I did not re-read pair.py or the Service Desk files this round. My earlier reading of them still holds, because the timing sentences, the form and the scan step are unchanged from round 2.
+
+Round 2 findings:
+- Finding 1 (the README's `<task-id>.md` file versus the new record) is answered.
+  - The owner's line to the Chief of Staff no longer says the README "already asks" for this form. It now says the README asks the sending session to keep one record, `<task-id>.md`, and that for built work this record is that one record, "in place of a `<task-id>.md` file".
+  - The record-at-hand-out section says the same: "for built work it replaces the README's `<task-id>.md` file, so no other record is written for the same hand-out". That removes the contradiction I raised.
+  - The README line to be added is given whole. It names the replacement, the form's source and the ruling. The README sentence it relies on is the one you quoted verbatim, and the line fits it.
+  - The Orchestrator's role owns `docs/**` (governance/SURFACES.md line 39, read in round 2), so the README edit falls within that role.
+  - The scan glob `<n>-builder*.md` now matches the only record written for a built hand-out.
+- Finding 2 (the "merged" wording for PRs #464 and #465) is answered. Item 2 now says "landed in", which matches reviews/128 ("They landed as … #465 … and #464").
+- Finding 3 (ruling versus brief on who writes the record) is answered. The ruling's heading now says the session that hands the work out writes it in the Orchestrator's role, which owns `docs/**`. That is supported by SURFACES.md.
+
+Changed sentences: every one is supported by the record it cites. Those are the owner's line to the Chief of Staff, the "one record per hand-out" bullet, the README line, and item 2's "landed in". Nothing else changed from round 2.
+
+Findings, none blocking:
+1. Not blocking: the brief's `recorded:` line says it was "redrafted the same day on the Critic's round 1". It has now been redrafted on rounds 2 and 3 as well, so the line understates the history. Say "on the Critic's rounds", or name all three.
+2. Not blocking: the ruling's heading now carries the mechanism ("the session that hands the work out writes it in the Orchestrator's role"). The owner's own words ("Proceed with your recommendation") and the options as put are unchanged, so the heading records how the ruling is carried out, not a new ruling. The owner would see it only if they read the file. No action needed unless the owner wants it kept apart.
+3. Not blocking, carried from round 2: the two Service Desk session files the ruling cites are not checked out in the Service Desk copy, so I could not read them. I rely on the Orchestrator's report of their builder lines.
+
+Contract (six parts):
+1. Goal: confirm that round 2's findings are answered and that each changed sentence is supported.
+2. Scope: docs/briefs/357-work-session-scan.md and decisions/questions/P-001-built-records.md in fix-357c, against fix-357b.
+3. Not changed: brief 113 apart from step 7 and one session-file line; the form, the timing rules and the dedup rule are unchanged from round 2.
+4. Evidence: the two copies compared side by side; the README text as you quoted it; SURFACES.md line 39; reviews/128 finding 1; E-003 Step 2.
+5. Risks: findings 1 to 3 above, all small.
+6. Result: PASS.
