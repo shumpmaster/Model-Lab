@@ -1,6 +1,6 @@
 Verdict: FAIL
 
-*The Critic on docs/briefs/357-work-session-scan.md and decisions/questions/P-001-built-records.md, brief 358 (docs/briefs/358-critic.md, on branch claude/p-001-model-lab-continue-ohykg9) for round 1; a session on a different model from the writer. Recorded verbatim by the Orchestrator, 2026-11-24. The first line is the latest round's verdict, and each round's verdict line is given here rather than in its section (LL-68).*
+*The Critic on docs/briefs/357-work-session-scan.md and decisions/questions/P-001-built-records.md, brief 358 (docs/briefs/358-critic.md, on branch claude/p-001-model-lab-continue-ohykg9) for round 1 and brief 359 for round 2; a session on a different model from the writer, resumed for round 2. Recorded verbatim by the Orchestrator, 2026-11-24. The first line is the latest round's verdict, and each round's verdict line is given here rather than in its section (LL-68).*
 
 ## Round 1 (commit 91241a2)
 
@@ -71,3 +71,40 @@ Contract (six parts):
 4. Evidence: the form passes `entry` (read, not run) and holds all three things. The timing rules (findings 1 and 2) and the listing (finding 4) do not match their sources.
 5. Risks: a truncated brief (3), a duplicate piece (5), and a wrongly late or early record (1 and 2).
 6. Result: FAIL on findings 1 to 5; findings 6 to 8 do not block.
+
+## Round 2 (commit a37b4c6)
+
+Round 2 comparison of fix-357b against fix-357. Four of round 1's five blocking findings are answered. The fifth is only partly answered, and one new sentence is unsupported by the README it cites. I could not run pair.py, so I checked every rule against its source by reading.
+
+Round 1 findings:
+- Finding 1 (7-day rule) is answered. The brief now says the piece enters only if the scan is within 7 days of 00:00 UTC of the recorded date, and that the record lands the same day. That matches pair.py line 187 and the date-only rule. The daily scan time of 18:40 UTC is supported by decisions/questions/P-001-built-carry-on.md line 11, which the brief does not cite.
+- Finding 2 (round-1 rule) is answered. The brief now says "record's date is not after the round-1 verdict". That matches pair.py lines 180 to 186 and E-003 line 48.
+- Finding 3 (`## ` truncation) is answered. The brief now bars any line starting `## ` from the brief, and limits it to one working folder.
+- Finding 4 (the 2026-11-22 listing) is answered. The "one piece" claim and the invented dispatch time are gone, the dispatch column is `-`, and the reason cites the ruling.
+  - The ruling now cites reviews/128 finding 1 only for "no dispatch record of a form the scan reads", which finding 1 supports.
+  - The ruling cites the two Service Desk session files for the claim that builder lines hold only times, role and tokens. Those files are not checked out in /home/user/Service-Desk, so I take that from the Orchestrator's reading.
+- Finding 5 (two writers) is partly answered.
+  - The brief now has one record per hand-out, by the sending session, in the Orchestrator's role. That is supported: governance/SURFACES.md gives `docs/**` to the orchestrator surface (line 39), and the chief-of-staff surface does not hold docs/briefs.
+  - The duplicate rule (same start commit and same brief, later one listed `not-eligible: a second record of one hand-out`) is sound. See finding 1 below for what is still open.
+- Findings 6, 7 and 8 (session-file line, "found-at" wording, absolute paths) are answered. The brief now states the session-file line and "if it differs, stop"; item 2 says "the time of that scan"; and the form names at most one working folder.
+
+New findings:
+
+1. **Blocking: the owner's line to the Chief of Staff says the record is what the README "already asks", and the README asks for something different.**
+   - The README says: "One file per builder dispatch, `<task-id>.md`, written by the orchestrator when the task is sent, using the coder brief format in OPERATING_MODEL §12."
+   - Brief 357 asks for `docs/briefs/<n>-builder.md` in a different form, which `entry` reads. The scan glob `<n>-builder*.md` will not match the README's `<task-id>.md` files.
+   - "No other record is written for the same hand-out" contradicts the README's one file per dispatch, if that file is kept.
+   - The brief does not say whether the new file replaces the README's `<task-id>.md` for built hand-outs or sits beside it, so two records can still exist for one hand-out.
+   - Fix: reword the line to say the README asks the sending session to keep a record, and that this is the form the work session reads. Say whether it replaces the README file for built hand-outs, or change "no other record" to "no other record in this form". The README needs a matching line.
+
+2. **Not blocking: item 2 says the PRs were "merged ... on 2026-11-22".** Reviews/128 gives builder commit dates of 2026-11-22 and the landing names, not merge dates. Say "built on 2026-11-22".
+
+3. **Not blocking: the ruling says the Chief of Staff records, while the brief says the sending session writes it in the Orchestrator's role.** This is explained by the surfaces (the Chief of Staff may not commit docs/briefs), but the ruling's headline never says so. One clause would do.
+
+Contract (six parts):
+1. Goal: confirm that round 1's findings are answered and that each changed sentence is supported.
+2. Scope: docs/briefs/357-work-session-scan.md and decisions/questions/P-001-built-records.md in fix-357b, against fix-357 and the Service Desk's SURFACES.md and README.
+3. Not changed: brief 113 apart from step 7 and one session-file line; the record form is unchanged apart from the `## ` rule, the UTC date and the number rule.
+4. Evidence: pair.py lines 180 to 187; the carry-on file line 11; SURFACES.md lines 34 to 49 and 78 to 90; the README text as you gave it; reviews/128 finding 1.
+5. Risks: two records for one hand-out and a scan that misses the README's files (finding 1). The two session files are unchecked.
+6. Result: FAIL on finding 1; findings 2 and 3 do not block.
