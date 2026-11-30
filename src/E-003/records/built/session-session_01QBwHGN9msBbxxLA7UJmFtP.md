@@ -102,3 +102,8 @@
 2026-11-29T18:40:58Z wake: scheduled wake for 2026-11-29T18:40:00Z arrived 2026-11-29T18:40:28Z and this turn ran
 2026-11-29T18:40:58Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
 2026-11-29T18:40:58Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-11-30T18:41:13Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-11-30T18:41:25Z wake: scheduled wake for 2026-11-30T18:40:00Z arrived 2026-11-30T18:41:02Z and this turn ran
+2026-11-30T18:41:25Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-11-30T18:41:25Z tools: the environment retired the built-in GitHub MCP tools; this session's GitHub tool is now gh api (REST), so K1 part (i) in later runs goes through gh api
+2026-11-30T18:41:25Z scan: 0 new records since the last scan; runs 0, tokens 0
