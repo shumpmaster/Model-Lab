@@ -111,3 +111,7 @@
 2026-12-01T18:41:26Z wake: scheduled wake for 2026-12-01T18:40:00Z arrived 2026-12-01T18:40:58Z and this turn ran
 2026-12-01T18:41:26Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
 2026-12-01T18:41:26Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-02T18:40:54Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-02T18:41:04Z wake: scheduled wake for 2026-12-02T18:40:00Z arrived 2026-12-02T18:40:45Z and this turn ran
+2026-12-02T18:41:04Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-02T18:41:04Z scan: 0 new records since the last scan; runs 0, tokens 0
