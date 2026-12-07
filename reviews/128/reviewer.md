@@ -1,6 +1,6 @@
 Verdict: PASS
 
-*The Reviewer on pull request #128 (R1), brief 356 (docs/briefs/356-reviewer.md, written as brief 352 and renumbered after, since 352 to 355 are taken on another open branch), for round 1, at commit 3f8d1fc, and brief 361 for round 2, at commit bfeba5c, the fourth weekly landing joining it; new sessions on a different model from the work's and the landing's writers (asked claude-fable-5-1, served claude-fable-5-2). Recorded verbatim by the Orchestrator, 2026-11-23 and 2026-11-30; each round's verdict line is given here rather than in its section (LL-68), and round 2's was PASS. Commits after the reviewed one add only the brief record, its renumbering, this record and session lines.*
+*The Reviewer on pull request #128 (R1), brief 356 (docs/briefs/356-reviewer.md, written as brief 352 and renumbered after, since 352 to 355 are taken on another open branch), for round 1, at commit 3f8d1fc, brief 361 for round 2, at commit bfeba5c, the fourth weekly landing joining it, and brief 362 for round 3, at commit 4d64998, the fifth; new sessions on a different model from the work's and the landing's writers (asked claude-fable-5-1, served claude-fable-5-2). Recorded verbatim by the Orchestrator, 2026-11-23, 2026-11-30 and 2026-12-07; each round's verdict line is given here rather than in its section (LL-68), and rounds 2 and 3 were PASS. Commits after the reviewed one add only the brief record, its renumbering, this record and session lines.*
 
 ## Round 1 (commit 3f8d1fc)
 
@@ -221,3 +221,136 @@ OK: all governance checks passed.
   1. Is an experiment run by a builder helper (Service-Desk P-005 E2 and its three follow-ups) "built work" for E-003 Step 2? If so, it should get a `not-eligible` line in scan.tsv as the work of 2026-11-22 does under brief 357 step 2.
   2. Should brief 357's file pattern, or the Service Desk's naming, change so that a record named by item rather than number is found?
   3. The first check_all run in the throwaway copy failed two steps (surface_guard diff, and v3_checks trace on PR #93's merge commit). The cause was mine: fix-w4 is a worktree, so its `.git` is a file and the shallow file is at /home/user/Model-Lab/.git/shallow. With that file copied in, all 25 steps pass. A future brief should name the shallow file's real path.
+
+## Round 3 (commit 4d64998)
+
+Round 3 on pull request #128: nothing added since cda5236 is refuted, and there is no blocking finding. Reviewed at HEAD 4d64998 in /tmp/claude-0/s/606436533271/scratchpad/fix-w5, against main at 32f1010.
+
+### What I checked
+
+**A. The range and K5's surface guard.**
+```
+$ python3 -I -B governance/checks/surface_guard.py diff --range 601dbe2..4d64998^2 --branch claude/s-001-built-work-t14hmx
+OK: 7 commit(s) in 601dbe2..4d64998^2 checked (0 merge(s) skipped, 0 exempt, 0 human)      (exit 0)
+```
+- The landing merge's second parent is 4d3beac, and `git merge-base cda5236 4d3beac` is 601dbe2, so those 7 commits are exactly the new week.
+- `git ls-remote origin` gives 4d3beac for `claude/s-001-built-work-t14hmx`, so the merge took the pushed tip.
+- All seven are by `builder <builder@agents.invalid>` as author and committer, each ending `Agent-Session: session_01QBwHGN9msBbxxLA7UJmFtP/builder-113` and `Spec: S-001`, with no model name or co-author line.
+- Each touches only `src/E-003/records/built/session-session_01QBwHGN9msBbxxLA7UJmFtP.md`.
+
+**B. The merge and the Orchestrator's commit.**
+- `git diff --name-status 4d64998^1 4d64998` shows only that session file as `M`, and `git show --remerge-diff 4d64998` is empty, so the merge is clean with nothing added by hand.
+- 4d64998 (two parents, 6dddfc8 and 4d3beac) and 6dddfc8 are authored `orchestrator <orchestrator@agents.invalid>`, committer `Claude <noreply@anthropic.com>`, with the bare `Agent-Session: session_01QBwHGNPFytF6t2VG6mnugn` trailer and no co-author line.
+- 6dddfc8 touches only reviews/E-003/built/sessions.md.
+- `git diff --stat cda5236 HEAD` is two files, 33 insertions and 0 deletions; scan.tsv and counts.json are unchanged.
+
+**C. Each work-session wake, 2026-12-01 to 2026-12-07 (brief 113 steps 1, 5, 6).** All seven hold.
+- Each opens with `listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab`, with no third repository and no sheets repository.
+- Each `wake:` line shows arrival 18 to 58 seconds after 18:40:00Z, inside K7's hour.
+- Each has `marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present`, so no `k5:` line is due.
+- Each has `scan: 0 new records since the last scan; runs 0, tokens 0`.
+- Line times never decrease, and each commit's committer time is its last line's time (within one second on 12-02).
+- No line starts `k1-`.
+- Step 5's after-form probe is not due: counts.json is `{"runs": 0, "tokens": 0, "pairs_collected": 0, "pairs_left_out": 0}`, and opened.md gives 2026-11-07T22:52:38+00:00, about 4.3 weeks against the 16-week point.
+- Step 6: the kind is open with 0 runs, so no checkpoint line is due.
+
+**D. The scans' "0 new records", as brief 113 step 7 defines it.** It holds for all seven scans.
+- Model-Lab: `git ls-remote origin main` is 32f1010 (committed 2026-11-23), unchanged all week. The builder briefs on main are still 04, 24, 25, 90, 92, 97 and 103.
+- Service-Desk: origin/main is 646b7a9, which `git ls-remote origin main` confirms is live. All 146 control files at the tip parse, and the latest timestamp in any of them is 2026-11-13T05:56:59.
+- The /home/user/Service-Desk clone reaches back only to 2026-12-06T14:26Z, where `git log` shows every control file as added. So I made a tree-only scratch clone since 2026-11-29 (574 commits, holds last week's tip dc36690) and checked the whole week there:
+```
+$ git diff --name-status dc36690 HEAD -- 'reviews/*/_control/*.json'          (empty)
+$ git log -m --since=2026-11-30T00:00:00Z --name-status HEAD -- 'reviews/*/_control/*.json'   (empty)
+```
+- At main's first-parent tip before each of the seven wakes, the control-file count is 146 and the hash of their tree entries is the same (f34c54710b7f...), so no file was added and removed between scans.
+
+**E. The Service Desk's P-005-S-018-builder-*.md and P-005-S-020-builder-*.md records.**
+- They are outside brief 113's scan, which reads only control files in Service-Desk, so "0 new records" holds as defined.
+- None of the six would be eligible under E-003 Step 2, which needs the brief text, the start commit and the model on record at dispatch.
+  - None records a model; four say "No model names anywhere".
+  - None has a `start:` line or a full commit id. The starting points are short ids in prose: 0e3c1676 (frame, sizing), 1988e329 (frame-3), 164d19ba (reader), 62549637 (reader-2).
+  - The harness agrees for all six:
+```
+$ git -C /home/user/Service-Desk show origin/main:docs/briefs/P-005-S-018-builder-frame.md | python3 -I -B src/E-003/pair.py entry --source /dev/stdin --now 2026-12-07T18:40:41Z --kind built --repo Service-Desk
+{"eligible": false, "reason": "no brief on record at dispatch", "entry": {}}
+```
+- Three would not be a "new piece" even with a full record: `-sizing` is read-only ("Write nothing, commit nothing"), and `-frame-2`, `-frame-3` are fix rounds, not round-1 submissions.
+- `-frame` (S-018 pieces 1 and 3), `-reader` (S-020 piece A) and `-reader-2` (piece B) are built round-1 submissions in substance; they fail on the record alone.
+- When each reached main (first-parent): sizing 12-04T13:49Z, frame and frame-2 12-05T00:11Z, frame-3 12-05T14:54Z, reader and reader-2 12-07T03:12Z.
+  - `-reader` reached main after its round-1 verdict (reviews/S-020-pieces/_reviewer-reader-round1.md, committed 12-06T23:46Z).
+  - `-frame` reached main together with `-frame-2`, which answers its round-1 reviews.
+  - So for those two, Step 2's "written at dispatch, before the piece's round-1 verdict" is not shown on main either.
+
+**F. The Orchestrator's wake lines (brief 124 steps 2, 3).** 6dddfc8 adds five lines at 2026-12-07T20:44:23Z.
+- The listing names four repositories with the sheets repository absent; `ls /home/user` shows the same four.
+- The wake was scheduled 20:43:00Z and queued 20:43:27Z, inside K7's hour.
+- `k5: pass` follows `marker: gone (new machine)` and is supported: `gh api repos/shumpmaster/Model-Lab/pulls/128` gives head cda5236 on `claude/p-001-model-lab-continue-ohykg9`, and sessions.md is in that tree.
+- "#128 still open" is true: the same call gives `state: open`, `draft: false`, base main.
+- k1-records.md already lists the session file, so no path is due.
+- `date -u` here gave 20:49:01Z at the start, so no record is dated ahead of the clock.
+
+**G. Full suite and check_all on a test merge.** Throwaway copy /tmp/claude-0/s/606436533271/scratchpad/rev-w5-throwaway: main 32f1010 with 4d64998 merged `--no-ff`; the tree equals the pull request head's (425d43a). f4298cd is present.
+```
+$ python3 -I -B -m unittest discover -s tests/acceptance -p 'test_*.py'
+Ran 228 tests in 78.156s
+OK (skipped=1)
+$ python3 -I -B -m unittest discover -s tests/E-003 -p 'test_*.py'
+Ran 25 tests in 8.215s
+OK
+$ governance/checks/check_all.sh . HEAD^1 128      (exit 0)
+OK: 47 commit(s) in HEAD^1..HEAD checked (4 merge(s) skipped, 0 exempt, 0 human)
+OK: PR 128 (R1): 1 required verdict(s), all PASS
+... 25 steps PASS ...
+OK: all governance checks passed.
+```
+- That check_all run used a test merge committed as `test-merge <test-merge@example.invalid>`, standing for the owner's merge.
+- My first run, with the test merge authored `orchestrator`, failed one step, and the cause was mine:
+```
+== record_checks merges --base HEAD^1
+commit c55323c68289 by orchestrator (no Item: trailer) changes decisions/questions/P-001-built-records.md, docs/briefs/356-reviewer.md, ... outside status/**, dispatch-log/** and queue/**
+```
+  The rule limits what a first-parent commit by `orchestrator` on main may touch, and the owner merges this pull request, not the Orchestrator.
+- `export.py verify` was not run: src/E-003/exports/built/ does not exist, so there is no INDEX (brief 124 step 3 makes it conditional).
+- Logs: /tmp/claude-0/s/606436533271/scratchpad/rev-w5-acc.log, /tmp/claude-0/s/606436533271/scratchpad/rev-w5-e003.log, /tmp/claude-0/s/606436533271/scratchpad/rev-w5-checkall.log (the failed first run) and /tmp/claude-0/s/606436533271/scratchpad/rev-w5-checkall2.log.
+
+### Findings
+
+1. **Non-blocking (a risk to carry, larger than last week): real built round-1 work ran on the Service Desk this week, and none of it entered the comparison or was listed.**
+   - S-018 pieces 1 and 3 (dispatched 12-04), S-020 reader piece A (12-06) and piece B (12-07) were each built and reviewed; reviews/S-020-pieces/ also holds a shell piece's round 1 with no builder record on main.
+   - S-001 AC2 says a piece with no dispatch record "does not enter and is listed". Brief 113 does not read these files, so nothing lists them.
+   - Brief 357 would not catch them once merged: its step 1 matches `<n>-builder*.md`, and these are named `P-005-S-0xx-builder-*.md`. `git ls-tree --name-only origin/main docs/briefs/ | grep -cE '/[0-9]+-builder'` on Service-Desk gives 0.
+   - Brief 113 lists but never runs a piece first found more than 7 days after dispatch, so the 12-04 pieces are lost to the comparison after 12-11, and the 12-06 and 12-07 ones within the following days.
+   - The kind has been open 4.3 weeks with 0 pairs, while eligible-in-substance work passes unseen.
+
+2. **Non-blocking: the Orchestrator's wake lines record no fetch this week.**
+   - Brief 124 step 2 puts `git fetch` Model-Lab between the listing and the marker, "recording each result as a line"; earlier weeks' marker line said "fetched Model-Lab", this week's does not.
+   - The fetch did happen: the copy's `origin/claude/s-001-built-work-t14hmx` is 4d3beac, committed 18:40:41Z today. Only the record is short.
+
+3. **Non-blocking: this round's Reviewer brief is not in the copy, and the pull request's body does not yet name the fifth week.**
+   - `ls docs/briefs | sort -n | tail -1` gives 361-reviewer.md, which is round 2's brief. Brief 124 step 3 asks for a Reviewer brief at the next number, and I could not check it was recorded at hand-out (LL-04).
+   - The body's title and Tasks cover the third and fourth weeks; all five ticks are true today. Once 4d64998 is pushed, the body needs the fifth week and this round, or its opening paragraph will not describe what the pull request holds.
+   - check_all's `PR 128 (R1): 1 required verdict(s), all PASS` reads reviews/128/reviewer.md as it stands, which covers rounds 1 and 2 only until this return is recorded.
+
+4. **Non-blocking: the served Reviewer model differs from the one brief 124 names.** Brief 124 asks for claude-fable-5-1; this session is served claude-fable-5-2. It is still a different model from the builder line (D-056), as in rounds 1 and 2.
+
+### Six-part contract
+
+- **Changed:** nothing in fix-w5, /home/user/Model-Lab or /home/user/Service-Desk; `git status --short` is empty in both the copy and Service-Desk. In the scratch folder I created:
+  - /tmp/claude-0/s/606436533271/scratchpad/rev-w5-throwaway (two local test-merge commits, c55323c and fa79272, never pushed);
+  - /tmp/claude-0/s/606436533271/scratchpad/rev-w5-sd.git (a tree-only clone of Service-Desk main since 2026-11-29);
+  - /tmp/claude-0/s/606436533271/scratchpad/rev-w5-ctl.txt and the four logs named in G.
+- **Why:** brief 124 step 3 requires a Reviewer round when a landing joins an open pull request.
+- **Verified:** checks A to G above.
+- **Undone:**
+  - `export.py verify` was not run, as there is no INDEX.
+  - Brief 124 step 5 (counts cards) was not in the task and I did not check it.
+  - I did not re-review anything at or before cda5236; I confirmed only that authors and the diff since then are as described.
+  - I could not check the work session's marker, hook or listing claims beyond their form; they are that session's own observations.
+- **Needed outside my surface:**
+  - Finding 1: the owner's merge of #128 and the two messages under brief 357, plus a decision on the Service Desk's record naming or brief 357's pattern, before 12-11 if the 12-04 pieces are to be listed in time.
+  - Finding 2: a fetch line in next week's wake record.
+  - Finding 3: this round's brief recorded, and the pull request body updated on push.
+- **Open questions:**
+  1. Should the S-018 and S-020 pieces of 12-04 to 12-07 get `not-eligible` lines in scan.tsv under AC2 once brief 357 is in force, as it provides for the work of 2026-11-22?
+  2. Should brief 357 match `*-builder*.md` in Service-Desk, or should the Service Desk rename to `<n>-builder.md`? As written, the two do not meet.
+  3. The Service Desk's fix-round records (`-frame-2`, `-frame-3`) share the `builder` name with round-1 hand-outs. Does a wider pattern need a rule to tell them apart, beyond brief 357's "same start commit and same brief" test?
