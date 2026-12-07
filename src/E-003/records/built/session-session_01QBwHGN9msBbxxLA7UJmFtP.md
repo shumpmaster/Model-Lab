@@ -107,3 +107,31 @@
 2026-11-30T18:41:25Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
 2026-11-30T18:41:25Z tools: the environment retired the built-in GitHub MCP tools; this session's GitHub tool is now gh api (REST), so K1 part (i) in later runs goes through gh api
 2026-11-30T18:41:25Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-01T18:41:08Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-01T18:41:26Z wake: scheduled wake for 2026-12-01T18:40:00Z arrived 2026-12-01T18:40:58Z and this turn ran
+2026-12-01T18:41:26Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-01T18:41:26Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-02T18:40:54Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-02T18:41:04Z wake: scheduled wake for 2026-12-02T18:40:00Z arrived 2026-12-02T18:40:45Z and this turn ran
+2026-12-02T18:41:04Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-02T18:41:04Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-03T18:40:27Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-03T18:40:37Z wake: scheduled wake for 2026-12-03T18:40:00Z arrived 2026-12-03T18:40:18Z and this turn ran
+2026-12-03T18:40:37Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-03T18:40:37Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-04T18:40:32Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-04T18:40:42Z wake: scheduled wake for 2026-12-04T18:40:00Z arrived 2026-12-04T18:40:23Z and this turn ran
+2026-12-04T18:40:42Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-04T18:40:42Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-05T18:40:28Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-05T18:40:38Z wake: scheduled wake for 2026-12-05T18:40:00Z arrived 2026-12-05T18:40:19Z and this turn ran
+2026-12-05T18:40:38Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-05T18:40:38Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-06T18:40:33Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-06T18:40:43Z wake: scheduled wake for 2026-12-06T18:40:00Z arrived 2026-12-06T18:40:24Z and this turn ran
+2026-12-06T18:40:43Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-06T18:40:43Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-07T18:40:31Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-07T18:40:41Z wake: scheduled wake for 2026-12-07T18:40:00Z arrived 2026-12-07T18:40:22Z and this turn ran
+2026-12-07T18:40:41Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-07T18:40:41Z scan: 0 new records since the last scan; runs 0, tokens 0
