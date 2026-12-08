@@ -135,3 +135,9 @@
 2026-12-07T18:40:41Z wake: scheduled wake for 2026-12-07T18:40:00Z arrived 2026-12-07T18:40:22Z and this turn ran
 2026-12-07T18:40:41Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
 2026-12-07T18:40:41Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-08T18:40:39Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-08T18:41:21Z wake: scheduled wake for 2026-12-08T18:40:00Z arrived 2026-12-08T18:40:18Z and this turn ran
+2026-12-08T18:41:21Z marker: gone (machine new); both clones present, Model-Lab on claude/s-001-built-work-t14hmx at 4d3beac, equal to the pushed branch, records intact
+2026-12-08T18:41:21Z k5: pass
+2026-12-08T18:41:21Z hook: gone with the old machine; added again on the owner's earlier permission, same code, validates
+2026-12-08T18:41:21Z scan: 0 new records since the last scan; runs 0, tokens 0
