@@ -141,3 +141,4 @@
 2026-12-08T18:41:21Z k5: pass
 2026-12-08T18:41:21Z hook: gone with the old machine; added again on the owner's earlier permission, same code, validates
 2026-12-08T18:41:21Z scan: 0 new records since the last scan; runs 0, tokens 0
+2026-12-08T18:41:32Z hook: loaded (this session's mods turned on by its permission mode)
