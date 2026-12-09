@@ -142,3 +142,5 @@
 2026-12-08T18:41:21Z hook: gone with the old machine; added again on the owner's earlier permission, same code, validates
 2026-12-08T18:41:21Z scan: 0 new records since the last scan; runs 0, tokens 0
 2026-12-08T18:41:32Z hook: loaded (this session's mods turned on by its permission mode)
+2026-12-09T00:56:18Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-09T00:56:23Z turn: unscheduled (mods reloaded); marker present (machine not new); hook present; no scan this turn
