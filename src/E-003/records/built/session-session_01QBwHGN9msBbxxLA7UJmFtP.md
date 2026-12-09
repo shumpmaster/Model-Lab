@@ -144,3 +144,7 @@
 2026-12-08T18:41:32Z hook: loaded (this session's mods turned on by its permission mode)
 2026-12-09T00:56:18Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
 2026-12-09T00:56:23Z turn: unscheduled (mods reloaded); marker present (machine not new); hook present; no scan this turn
+2026-12-09T18:40:41Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-09T18:40:58Z wake: scheduled wake for 2026-12-09T18:40:00Z arrived 2026-12-09T18:40:30Z and this turn ran
+2026-12-09T18:40:58Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-09T18:40:58Z scan: 0 new records since the last scan; runs 0, tokens 0
