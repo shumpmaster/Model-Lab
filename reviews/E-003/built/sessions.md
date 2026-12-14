@@ -33,3 +33,8 @@
 2026-12-07T20:44:23Z marker: gone (new machine); Model-Lab, Service-Desk, Personal-Org-Operating-Model and portfolio checked out, the push branch present at cda5236 as pushed
 2026-12-07T20:44:23Z k5: pass
 2026-12-07T20:44:23Z marker: written again; #128 still open, so this week's landing joins it (brief 124, step 3)
+2026-12-14T20:43:54Z listing: shumpmaster/Personal-Org-Operating-Model, shumpmaster/Service-Desk, shumpmaster/portfolio, shumpmaster/Model-Lab (shumpmaster/secret-marking absent)
+2026-12-14T20:43:54Z wake: scheduled for 2026-12-14T20:43:00Z, queued 20:43:15Z, this turn ran
+2026-12-14T20:43:54Z marker: present (machine not new); fetched Model-Lab
+2026-12-14T20:43:54Z correction: the Reviewer of 2026-12-07 reported 85,352 tokens, 19 tool uses, 321,768 ms (its session line holds nulls, logged before the figures arrived)
+2026-12-14T20:43:54Z landing: #128 still open, so this week's joins it (brief 124, step 3)
