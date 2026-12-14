@@ -1,6 +1,6 @@
 Verdict: PASS
 
-*The Reviewer on pull request #128 (R1), brief 356 (docs/briefs/356-reviewer.md, written as brief 352 and renumbered after, since 352 to 355 are taken on another open branch), for round 1, at commit 3f8d1fc, brief 361 for round 2, at commit bfeba5c, the fourth weekly landing joining it, and brief 362 for round 3, at commit 4d64998, the fifth; new sessions on a different model from the work's and the landing's writers (asked claude-fable-5-1, served claude-fable-5-2). Recorded verbatim by the Orchestrator, 2026-11-23, 2026-11-30 and 2026-12-07; each round's verdict line is given here rather than in its section (LL-68), and rounds 2 and 3 were PASS. Commits after the reviewed one add only the brief record, its renumbering, this record and session lines.*
+*The Reviewer on pull request #128 (R1), brief 356 (docs/briefs/356-reviewer.md, written as brief 352 and renumbered after, since 352 to 355 are taken on another open branch), for round 1, at commit 3f8d1fc, brief 361 for round 2, at commit bfeba5c, the fourth weekly landing joining it, brief 362 for round 3, at commit 4d64998, the fifth, and brief 363 for round 4, at commit f29f15b, the sixth; new sessions on a different model from the work's and the landing's writers (asked claude-fable-5-1, served claude-fable-5-2). Recorded verbatim by the Orchestrator, 2026-11-23, 2026-11-30, 2026-12-07 and 2026-12-14; each round's verdict line is given here rather than in its section (LL-68), and rounds 2 to 4 were PASS. Commits after the reviewed one add only the brief record, its renumbering, this record and session lines.*
 
 ## Round 1 (commit 3f8d1fc)
 
@@ -354,3 +354,159 @@ commit c55323c68289 by orchestrator (no Item: trailer) changes decisions/questio
   1. Should the S-018 and S-020 pieces of 12-04 to 12-07 get `not-eligible` lines in scan.tsv under AC2 once brief 357 is in force, as it provides for the work of 2026-11-22?
   2. Should brief 357 match `*-builder*.md` in Service-Desk, or should the Service Desk rename to `<n>-builder.md`? As written, the two do not meet.
   3. The Service Desk's fix-round records (`-frame-2`, `-frame-3`) share the `builder` name with round-1 hand-outs. Does a wider pattern need a rule to tell them apart, beyond brief 357's "same start commit and same brief" test?
+
+## Round 4 (commit f29f15b)
+
+Round 4 on pull request #128: nothing added since 3969ee8 is refuted, and there is no blocking finding. Reviewed at HEAD f29f15b in /tmp/claude-0/s/606436533271/scratchpad/fix-w6, against main at 32f1010. Six non-blocking findings follow the checks; findings 1 and 4 are the ones to carry as risks.
+
+### What I checked
+
+**A. The range and K5's surface guard.**
+```
+$ python3 -I -B governance/checks/surface_guard.py diff --range 4d3beac..HEAD^2 --branch claude/s-001-built-work-t14hmx
+OK: 13 commit(s) in 4d3beac..HEAD^2 checked (0 merge(s) skipped, 0 exempt, 0 human)      (exit 0)
+```
+- The landing merge f29f15b has parents 3b41c70 and 55e7e69; `git merge-base 3969ee8 55e7e69` is 4d3beac, so the 13 commits are exactly the new week.
+- `git ls-remote origin` gives 55e7e69 for `claude/s-001-built-work-t14hmx`, so the merge took the pushed tip. It gives 3969ee8 for the push branch and 32f1010 for main.
+- All 13 are by `builder <builder@agents.invalid>` as author and committer, each ending `Agent-Session: session_01QBwHGN9msBbxxLA7UJmFtP/builder-113` and `Spec: S-001`. No message in 3969ee8..HEAD holds a model name or co-author line (grep count 0).
+- Each touches only `src/E-003/records/built/session-session_01QBwHGN9msBbxxLA7UJmFtP.md`.
+
+**B. The merge and the Orchestrator's commit.**
+- `git diff --name-status HEAD^1 HEAD` shows only that session file as `M`, and `git show --remerge-diff HEAD` is empty, so the merge is clean with nothing added by hand.
+- f29f15b and 3b41c70 are authored `orchestrator <orchestrator@agents.invalid>`, committer `Claude <noreply@anthropic.com>`, with the bare `Agent-Session: session_01QBwHGNPFytF6t2VG6mnugn` trailer.
+- 3b41c70 touches only reviews/E-003/built/sessions.md (5 lines added).
+- `git diff --stat 3969ee8 HEAD` is two files, 46 insertions and 0 deletions; scan.tsv, counts.json and opened.md are unchanged.
+
+**C. The seven work-session wakes, 2026-12-08 to 2026-12-14 (brief 113 steps 1, 5, 6).**
+- Each opens with `listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab`, with no third repository and no sheets repository.
+- Each `wake:` line shows arrival 18 to 32 seconds after 18:40:00Z, inside K7's hour.
+- The six wakes of 12-09 to 12-14 each have `marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present` and the `scan: 0 new records` line.
+- 12-08 is the new machine:
+  - Its lines are `marker: gone (machine new); both clones present, Model-Lab on claude/s-001-built-work-t14hmx at 4d3beac, equal to the pushed branch, records intact`, then `k5: pass`, then the hook added again, then the scan.
+  - 4d3beac was the pushed tip then (round 3 confirmed it by `ls-remote`), so the K5 line agrees with what I can see.
+  - It is the file's first `k5:` line, so it is the check, as step 5 says.
+  - What it leaves unrecorded is finding 2.
+- All 41 new lines are in the `<UTC time> <word>: ...` form, times never decrease, and each commit's committer time equals its last line's time. No new line starts `k1-`.
+- Step 5's after-form probe is not due: counts.json is `{"runs": 0, "tokens": 0, "pairs_collected": 0, "pairs_left_out": 0}`, and opened.md gives 2026-11-07T22:52:38Z, about 5.3 weeks against the 16-week point.
+- Step 6: the kind is open with 0 runs, so no checkpoint line is due.
+
+**D. The unscheduled turns, and whether step 5's "every turn" binds them.**
+- **My reading: the listing and the marker bind every turn; the fetch and the scan bind wakes only.**
+  - Brief 113 step 5 opens "Every turn (every wake), in this order", and step 1's listing is "before anything else".
+  - S-001 K5 (specs, line 182) splits it: "each wake starts with the session's listing and a fetch of what it pushed", while the marker is one the session "writes in its scratch folder at each turn".
+  - The scan is step 7's, triggered by step 4's wake prompt, and E-003 Step 3 says "At each daily wake".
+- On that reading the five turns carrying a `turn: unscheduled` line comply: each has its own `listing:` line, then `marker present (machine not new); hook present; no scan this turn`, and each was committed and pushed.
+- On the strictest reading of step 5 (all four items every turn), those five lack a fetch. Nothing depends on it, since no scan ran in them and the next wake fetched.
+- The brief's wording should be settled so this is not re-argued weekly (open question 1).
+
+**E. The scans' "0 new records", as brief 113 step 7 defines it.** It holds for all seven scans.
+- Model-Lab: origin/main is 32f1010 all week (`ls-remote` confirms). The builder briefs on main are still 04, 24, 25, 90, 92, 97 and 103.
+- Service-Desk: origin/main is 131984f (2026-12-11T23:53:54Z), which `git ls-remote origin main` confirms is live. The clone is now at full history (4,680 commits, no shallow file), and last week's tip 646b7a9 is an ancestor.
+```
+$ git diff --name-status 646b7a9 origin/main -- 'reviews/*/_control/*.json'          (empty)
+$ git log -m --since=2026-12-07T00:00:00Z --name-status origin/main -- 'reviews/*/_control/*.json'   (empty)
+```
+- At main's first-parent tip before each of the seven wakes (646b7a9 through 12-11, 131984f from 12-12), the control-file count is 146 and the hash of their tree entries is the same (f34c54710b7f), so none was added, removed or changed between scans.
+
+**F. The Service Desk's P-005-S-020-builder-home-*.md records under E-003 Step 2.**
+- They are outside brief 113's scan, which reads only control files in Service-Desk, so "0 new records" holds as defined.
+- **None of the three (`-home`, `-home-2`, `-home-3`) would be eligible.** Step 2 needs the brief text, the start commit and the model on record at dispatch, before the round-1 verdict.
+```
+$ python3 -I -B src/E-003/pair.py entry --source <origin/main's P-005-S-020-builder-home.md> --now 2026-12-12T18:40:55Z --kind built --repo Service-Desk
+{"eligible": false, "reason": "no brief on record at dispatch", "entry": {}}
+```
+  The same answer comes back for `-home-2` and `-home-3`, and for `-shell`, which arrived with them.
+- `-home` (S-020 piece D, the sizing order's piece 9, dated 7 December) is a built round-1 submission in substance. It fails on the record:
+  - it has no model (it says "No model names");
+  - it has no `start:` line, and its starting point is a short id in prose (`b92d9822`);
+  - it reached main's first-parent line at 5a7e175c (2026-12-11T23:47Z), in the same merge as its round-1 verdict (reviews/S-020-pieces/_reviewer-home-round1.md, a FAIL, written 12-07T23:52Z). So "written at dispatch, before the piece's round-1 verdict" is not shown on main, though on its records branch the brief (ef4ec33b, 12-07T15:21Z) does predate the verdict.
+- `-home-2` and `-home-3` are not briefs for new pieces: each is a short list headed "Chief of Staff rulings for piece 9 round 2" (and round 3), so they are fix rounds, with no start or model.
+- `-shell` (piece C) is in the same position as `-home`: built round 1 in substance, short id `07a461ff`, no model, and its round-1 verdict (12-07T15:01Z) predates its brief record's own commit (12-07T15:21Z).
+
+**G. The Orchestrator's wake lines (brief 124 steps 2, 3).** 3b41c70 adds five lines at 2026-12-14T20:43:54Z.
+- The listing names four repositories with the sheets repository absent; `ls /home/user` shows the same four.
+- The wake was scheduled 20:43:00Z and queued 20:43:15Z, inside K7's hour.
+- The marker line reads `marker: present (machine not new); fetched Model-Lab`, so no `k5:` line is due and the fetch is recorded this week (round 3's finding 2 is answered).
+- "#128 still open" is true: `gh api repos/shumpmaster/Model-Lab/pulls/128` gives `state: open`, `draft: false`, base main, head 3969ee8.
+- k1-records.md already lists the session file, and the landing brings no new one, so no path is due.
+- `date -u` here gave 20:45:13Z at my start, so no record is dated ahead of the clock.
+- The correction line is finding 5.
+
+**H. Full suite and check_all on a test merge.** Throwaway copy /tmp/claude-0/s/606436533271/scratchpad/rev-w6-throwaway: main 32f1010 with f29f15b merged `--no-ff` as `test-merge <test-merge@example.invalid>` (433ba5b); its tree equals f29f15b's (cbedc78). f4298cd is present and the clone is not shallow.
+```
+$ python3 -I -B -m unittest discover -s tests/acceptance -p 'test_*.py'
+Ran 228 tests in 60.016s
+OK (skipped=1)
+$ python3 -I -B -m unittest discover -s tests/E-003 -p 'test_*.py'
+Ran 25 tests in 6.080s
+OK
+$ governance/checks/check_all.sh . HEAD^1 128      (exit 0)
+OK: 65 commit(s) in HEAD^1..HEAD checked (5 merge(s) skipped, 0 exempt, 0 human)
+OK: PR 128 (R1): 1 required verdict(s), all PASS
+... 25 steps PASS, 0 FAIL ...
+OK: all governance checks passed.
+```
+- `export.py verify` was not run: src/E-003/exports/ does not exist, so there is no INDEX (brief 124 step 3 makes it conditional).
+- Logs: /tmp/claude-0/s/606436533271/scratchpad/rev-w6-acc.log, /tmp/claude-0/s/606436533271/scratchpad/rev-w6-e003.log, /tmp/claude-0/s/606436533271/scratchpad/rev-w6-checkall.log.
+
+### Findings
+
+1. **Non-blocking (a risk to carry, a third week running): real built round-1 work on the Service Desk again passed unseen and unlisted.**
+   - S-020 pieces C (shell) and D (home), both dispatched 12-07, were built and reviewed over three rounds; neither entered the comparison nor has a scan.tsv line. S-001 AC2 says a piece with no dispatch record "does not enter and is listed".
+   - Brief 357, the fix, is inside #128, which is still open, so it is not in force.
+   - Even in force it would not find them: `git ls-tree --name-only origin/main docs/briefs/ | grep -E '/[0-9]+-builder'` on Service-Desk is empty, while 14 files match `P-005-*-builder*`.
+   - Both pieces are date-only records of 12-07, so their 7-day window closed at 12-14T00:00Z. They can now only be listed, never run.
+   - The kind has been open 5.3 weeks with 0 pairs.
+
+2. **Non-blocking: the 12-08 wake records neither the marker's rewrite nor a fetch.**
+   - Brief 113 step 5 orders: K5 line, "then write the marker again; `git fetch` Model-Lab and Service-Desk". The 12-08 lines go from `k5: pass` to the hook and the scan (session file lines 140 to 143).
+   - The marker was in fact rewritten, since the next turn (12-09T00:56Z) reads `marker present`. The fetch is not shown.
+   - The scan's result does not depend on it: both mains were unchanged at that time (check E). Only the record is short, the same kind of gap as round 3's finding 2 on the Orchestrator's side.
+
+3. **Non-blocking: the record shows five unscheduled turns, not six.**
+   - `grep -c 'turn: unscheduled'` on the session file gives 5 (12-09T00:56Z, 12-10, 12-11, 12-12, 12-14).
+   - The sixth commit, da20164 (12-08T18:41:32Z), adds one line, `hook: loaded (this session's mods turned on by its permission mode)`, 11 seconds after the wake's commit, with no `listing:` and no `turn:` line.
+   - If that was a separate turn, it lacks step 1's listing ("before anything else"), which on my reading binds every turn. If it was the tail of the wake turn, the record is complete and the count is five. The record does not say which.
+
+4. **Non-blocking (a risk for the owner to confirm): the hook was re-added and loaded without the owner acting this time, and I cannot verify the permission.**
+   - On 2026-11-08 the install was first "refused ... by this session's permission check (Self-Modification)", then "added on the owner's permission", then "loaded (the owner turned on this session's mods)" (session file lines 16, 19, 20).
+   - On 12-08 the lines read "added again on the owner's earlier permission, same code, validates" and "loaded (this session's mods turned on by its permission mode)" (lines 142, 144).
+   - Brief 113 steps 5 and 8 do tell the session to add the hook again whenever it is gone, so the act is within the brief. But the owner's permission exists only as the session's own lines, with no record under decisions/, and this time nothing shows the owner turning the mods on.
+   - No pair has run, so nothing landed depends on the hook yet. It should be confirmed before the first pair does.
+
+5. **Non-blocking: the usage correction is recorded beside the line it corrects, and I cannot verify its figures.**
+   - sessions/chief-of-staff/session_01QBwHGNPFytF6t2VG6mnugn.jsonl line 22 still holds `"reported": {"tokens": null, "tool_uses": null, "duration_ms": null}`; the correction (85,352 tokens, 19 tool uses, 321,768 ms) is a line in reviews/E-003/built/sessions.md only.
+   - The figures appear nowhere else in the copy (`grep -rIl '85,352\|321,768'` gives only sessions.md), so they are the Orchestrator's own report of the tool's return.
+   - They are consistent: 321,768 ms from the recorded start 20:49:00Z ends 20:54:22Z, before the recording commit 3969ee8 at 20:54:48Z.
+   - The same session line says `"ended": "2026-12-07T21:00:00Z"`, which is after the commit that recorded it. The correction does not mention that.
+
+6. **Non-blocking: this round's Reviewer brief is not in the copy, the pull request body stops at the fifth week, and the served model differs from the one asked.**
+   - `ls docs/briefs | sort -n | tail -1` gives 362-reviewer.md, round 3's brief. Brief 124 step 3 asks for a Reviewer brief at the next number, and I could not check it was recorded at hand-out (LL-04).
+   - The body's title and Tasks cover the third to fifth weeks. All six ticks are true today; once f29f15b is pushed the body needs the sixth week and this round.
+   - check_all's `PR 128 (R1): 1 required verdict(s), all PASS` reads reviews/128/reviewer.md as it stands, which covers rounds 1 to 3 until this return is recorded.
+   - Brief 124 asks for claude-fable-5-1; this session is served claude-fable-5-2. It is still a different model from the builder line (D-056), as in earlier rounds.
+
+### Six-part contract
+
+- **Changed:** nothing in fix-w6, /home/user/Model-Lab or /home/user/Service-Desk; `git status --short` is empty in the copy and in Service-Desk. In the scratch folder I created:
+  - /tmp/claude-0/s/606436533271/scratchpad/rev-w6-throwaway (one local test-merge commit, 433ba5b, never pushed);
+  - four copies of Service-Desk brief records read with `git show`: /tmp/claude-0/s/606436533271/scratchpad/rev-w6-home.md, /tmp/claude-0/s/606436533271/scratchpad/rev-w6-home-2.md, /tmp/claude-0/s/606436533271/scratchpad/rev-w6-home-3.md, /tmp/claude-0/s/606436533271/scratchpad/rev-w6-shell.md;
+  - the three logs named in H.
+- **Why:** brief 124 step 3 requires a Reviewer round when a landing joins an open pull request.
+- **Verified:** checks A to H above.
+- **Undone:**
+  - `export.py verify` was not run, as there is no INDEX.
+  - Brief 124 step 5 (counts cards) was not in the task and I did not check it; reviews/E-003/built/cards-sent.md does not exist in the copy.
+  - I did not re-review anything at or before 3969ee8.
+  - I could not check the work session's marker, hook, listing or wake-arrival claims beyond their form and their agreement with commit times; they are that session's own observations. The same holds for the Orchestrator's usage figures (finding 5).
+- **Needed outside my surface:**
+  - Finding 1: the owner's merge of #128 and the two messages under brief 357, plus a decision on the Service Desk's record naming or brief 357's pattern.
+  - Finding 2: the marker's rewrite and the fetch recorded on any future new-machine wake.
+  - Finding 4: the owner's confirmation that the 11-08 hook permission covers a re-install on a new machine.
+  - Finding 6: this round's brief recorded, and the pull request body updated on push.
+- **Open questions:**
+  1. Should brief 113 step 5 be reworded to say which items bind an unscheduled turn? My reading is listing and marker every turn, fetch and scan at wakes; the brief's "Every turn (every wake)" can be read either way.
+  2. Was da20164 a separate turn? If so it needs a listing line by the rule in question 1.
+  3. What is reloading the work session's mods and starting a turn after five of the seven wakes, and at 00:56Z on 12-09? The record gives "mods reloaded" as the cause but not what triggers it.
+  4. Should the S-020 shell and home pieces of 12-07 get `not-eligible` lines in scan.tsv under AC2 once brief 357 is in force, as it provides for the work of 2026-11-22?
+  5. Should the session-lines file itself carry the corrected figures and a corrected end time, or is a correction line in sessions.md the intended form?
