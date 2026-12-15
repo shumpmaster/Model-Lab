@@ -176,3 +176,7 @@
 2026-12-14T18:40:46Z scan: 0 new records since the last scan; runs 0, tokens 0
 2026-12-14T18:40:57Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
 2026-12-14T18:41:01Z turn: unscheduled (mods reloaded); marker present (machine not new); hook present; no scan this turn
+2026-12-15T18:40:37Z listing: shumpmaster/Service-Desk, shumpmaster/Model-Lab
+2026-12-15T18:40:37Z wake: scheduled wake for 2026-12-15T18:40:00Z arrived 18:40:29Z and this turn ran
+2026-12-15T18:40:46Z marker: present (machine not new); fetched Model-Lab and Service-Desk; hook present
+2026-12-15T18:40:46Z scan: 0 new records since the last scan; runs 0, tokens 0
