@@ -1,0 +1,13 @@
+# Brief 362 — reviewer — round 3 on pull request #128: the fifth weekly landing joins it
+
+session: session_01QBwHGNPFytF6t2VG6mnugn
+model: claude-fable-5-1 asked (the work's writer, the work session's builder, and the landing's, the Orchestrator, run on claude-opus-5-5; D-056). A new Reviewer session.
+start: Model-Lab@4d649984634e62d7aad1094714bcb4d0b376175d (fixed copy /tmp/claude-0/s/606436533271/scratchpad/fix-w5, branch claude/p-001-model-lab-continue-ohykg9), against main at 32f1010910ca0bc3cf60c6689f8770c50a0ae2b6
+manifest: none. This brief records no pack manifest of its own, so neither S001_BLIND_MANIFEST (J8) nor S001_ANALYSIS_MANIFEST (J7) is set for it.
+recorded: at hand-out, 2026-12-07 (LL-04, LL-24)
+
+## Brief
+
+Pull request #128 is still open, so the fifth weekly landing joins it (brief 124, step 3). Rounds 1 and 2 are in reviews/128/reviewer.md; round 2 reviewed bfeba5c, and the branch was then re-committed with Claude as committer (authors and trees unchanged) and pushed at cda5236. Review what has been added since cda5236, in /tmp/claude-0/s/606436533271/scratchpad/fix-w5: `git log --format='%h %an|%cn %s' cda5236..HEAD` and `git diff cda5236 HEAD`: the fifth landing (the work session's seven wakes, 2026-12-01 to 2026-12-07, records only) and this session's wake lines, which record a new machine and `k5: pass`. Try to refute it against docs/briefs/113-work-session.md (steps 1, 5, 6, 7), docs/briefs/124-orchestrator-landing.md (steps 2, 3) and S-001 K5: `python3 -I -B governance/checks/surface_guard.py diff --range 601dbe2..<the landing merge's second parent> --branch claude/s-001-built-work-t14hmx`, each wake's lines, and the scans' "0 new records" as brief 113 defines it, against Model-Lab's and Service-Desk's origin/main over 2026-11-30 to 2026-12-07 (Service-Desk at /home/user/Service-Desk, read with git only; its clone is shallow, so a path can look added at the clone's oldest commit). Say separately whether the Service Desk's new docs/briefs/P-005-S-018-builder-*.md and P-005-S-020-builder-*.md records would be eligible under E-003 Step 2. The Model-Lab clone was unshallowed this turn (two locked tests compare against the freeze commit f4298cd). Run the full suite and `governance/checks/check_all.sh . HEAD^1 128` on a test merge in a throwaway copy. Run Python as `python3 -I -B`. Change nothing in the copy.
+
+Return: first line `Verdict: PASS` or `Verdict: FAIL`; numbered findings, each blocking or not, with the command and output that shows each; the six-part contract. Write the verdict label only at the start of a line, never quoted inside one.
