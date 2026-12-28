@@ -148,3 +148,17 @@ options_considered: proceed; hold; recycle into Design; kill.
 decided_by: owner
 proposed_by: chief-of-staff
 reversibility: irreversible
+
+## L-0011 — One change of model 3.11.0 is taken early: asks-merge also starts the desk's ready-made list job
+date: 2026-12-28
+type: ruling
+supersedes: []
+scope: project
+expires: never
+asked: The job that makes Model-Lab's ready-made list for the desk changes here, under Service-Desk's frozen plans S-036 and S-037 (not this project's S-numbers). The job starts when someone pushes to main, but GitHub starts nothing after a merge made with a workflow's own key, as asks-merge's are. Model 3.11.0 mends that; Model-Lab is at 3.7.2. May this one change come in without the versions between?
+decision: Yes, this one change and no other of 3.7.3 to 3.11.0. governance/checks/asks_merge.py takes 3.11.0's own change to that file (model S-046), and docs/SETUP.md its one sentence. It does nothing here until the owner grants asks-merge (docs/SETUP.md, step 7); no such grant is on record. governance/OPERATING_MODEL_VERSION stays at 3.7.2, because that file says which whole version stands here, and 3.11.0 as a whole does not; the next full step up replaces this copy. In the same pull request .github/workflows/desk-ready-list.yml becomes the job Service-Desk runs, with an hourly look in place of one every 15 minutes, and a start when a check of main fails, and names the desk's code at ff28a3efa09031262dd1237696e8a0f6feb2760b. Its first half may now also read this project's checks, their results, deploys and runs; its second half's right to write is unchanged. It takes effect only with the owner's verdict on this pull request.
+licenses_next: the owner's verdict and merge of this pull request; then the first run of the job
+options_considered: take 3.11.0 whole now; leave asks-merge as it is, so that a list made after its merges comes with the hourly look
+decided_by: owner (the plans: "A for all 3", Service-Desk docs/LEDGER.md L-0228; this change: the verdict on this pull request)
+proposed_by: chief-of-staff
+reversibility: reversible
