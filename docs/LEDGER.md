@@ -162,3 +162,17 @@ options_considered: take 3.11.0 whole now; leave asks-merge as it is, so that a 
 decided_by: owner (the plans: "A for all 3", Service-Desk docs/LEDGER.md L-0228; this change: the verdict on this pull request)
 proposed_by: chief-of-staff
 reversibility: reversible
+
+## L-0012 — The desk's ready-made list job moves to the code that puts up the newest records by themselves
+date: 2027-01-01
+type: reading
+supersedes: []
+scope: project
+expires: never
+asked: Service-Desk's frozen S-038 (not this project's) cuts the ready-made files into newest and older ones, so the desk can check a project's newest steps first. Its owner merged it as 1b7d12e9 (Service-Desk docs/LEDGER.md L-0313). What changes here?
+decision: .github/workflows/desk-ready-list.yml alone. It runs Service-Desk's code at 1b7d12e9dc6ce42fb12fdf4720ac807a0b802ad2 in place of the commit L-0011 names, puts up the newest records as files of their own, ends red when they fail their proof, and starts its small file from the last one's. The rest of L-0011 stands. It takes effect only with the owner's verdict on this pull request.
+licenses_next: the owner's verdict and merge of this pull request; then the first run of the job
+options_considered: leave the job as it is; the new desk would then find no list here and read each step from GitHub, more slowly
+decided_by: owner (the plan: Service-Desk L-0242 and L-0298; this change: the verdict on this pull request)
+proposed_by: chief-of-staff
+reversibility: reversible
